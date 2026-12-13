@@ -370,5 +370,5 @@ ${feedItems}
   </channel>
 </rss>
 `);
-await writeFile('robots.txt', `User-agent: *\nAllow: /\nDisallow: /031411/\nDisallow: /admin/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+await writeFile('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Selesai: ${posts.length} artikel, ${INFO_KEYS.length} halaman info, sitemap.xml, feed.xml, robots.txt`);

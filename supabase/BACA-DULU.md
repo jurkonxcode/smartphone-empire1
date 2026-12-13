@@ -11,8 +11,8 @@ Hasil "Success" → lanjut ke file berikutnya. Jika error: berhenti, jangan lanj
 | 03 | `03-profil-leaderboard.sql` | Nama perusahaan unik, ID pemain 8 digit, leaderboard | **Wajib** |
 | 04 | `04-pembayaran-transfer.sql` | Pesanan top-up (GoPay/QRIS manual), kirim SIL antar pemain | **Wajib** (pembayaran) |
 | 05 | `05-admin-inti.sql` | Admin, setujui/tolak pesanan, atur SIL, terjemahan | **Wajib** (agar admin bisa menyetujui pembayaran) |
-| 06 | `06-admin-data-pemain.sql` | Panel /031411/: dashboard & data pemain | Opsional (panel admin) |
-| 07 | `07-admin-aksi-sistem.sql` | Panel /031411/: blokir, hapus save, info sistem, audit SIL | Opsional (panel admin) |
+| 06 | `06-admin-data-pemain.sql` | Panel DME Admin: dashboard & data pemain | Opsional (panel admin) |
+| 07 | `07-admin-aksi-sistem.sql` | Panel DME Admin: blokir, hapus save, info sistem, audit SIL | Opsional (panel admin) |
 | 08 | `08-jadikan-admin.sql` | Jadikan akunmu admin (**ganti email dulu**) | **Wajib** (sekali) |
 | 09 | `09-pesan-inbox.sql` | Pesan pemain: notifikasi SIL masuk otomatis + pesan/broadcast dari panel admin | Opsional (fitur Pesan) |
 | 10 | `10-pesan-antar-pemain.sql` | Pesan antar pemain (dengan blokir) | Opsional (setelah 09) |
