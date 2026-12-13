@@ -14,7 +14,7 @@ const T = {
     sub: 'Catatan terbuka dari komunitas',
     ajak: 'Tempat menulis dan terhubung tanpa algoritma. Gratis dan privat secara bawaan.',
     cta: 'Buka Jurnal Koneksi',
-    fine: 'Oleh Jurkon Studio · gratis',
+    fine: 'Oleh DME Studio · gratis',
     suka: 'suka',
     kosong: ['Catatan singkat, koneksi yang tenang.', 'Tanpa algoritma. Gratis dan privat.']
   },
@@ -24,7 +24,7 @@ const T = {
     sub: 'Open notes from the community',
     ajak: 'A place to write and connect, with no algorithm. Free and private by default.',
     cta: 'Open Journal Connection',
-    fine: 'By Jurkon Studio · free',
+    fine: 'By DME Studio · free',
     suka: 'likes',
     kosong: ['Short notes, calm connections.', 'No algorithm. Free and private by default.']
   }

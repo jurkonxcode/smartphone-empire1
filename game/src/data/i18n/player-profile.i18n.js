@@ -93,7 +93,7 @@ export const PLAYER_PROFILE_I18N = {
         'pp.settings.row_players': 'Pemain Online',
         'pp.settings.row_players_hint': 'Lihat profil pemain lain',
         'pp.settings.section_about': 'Tentang',
-        'pp.settings.row_studio': 'Jurkon Studio',
+        'pp.settings.row_studio': 'DME Studio',
         'pp.settings.row_studio_hint': 'Kontak, sosial media & download APK'
     },
     en: {
@@ -188,7 +188,7 @@ export const PLAYER_PROFILE_I18N = {
         'pp.settings.row_players': 'Online Players',
         'pp.settings.row_players_hint': 'Browse other players',
         'pp.settings.section_about': 'About',
-        'pp.settings.row_studio': 'Jurkon Studio',
+        'pp.settings.row_studio': 'DME Studio',
         'pp.settings.row_studio_hint': 'Contact, socials & APK download'
     }
 };

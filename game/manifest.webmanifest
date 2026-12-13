@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Smartphone Empire",
   "short_name": "Smartphone Empire",
-  "description": "Bangun perusahaan ponsel dari nol. Dibuat oleh Jurkon Studio.",
+  "description": "Bangun perusahaan ponsel dari nol. Dibuat oleh DME Studio.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
@@ -63,14 +63,14 @@
       "sizes": "2560x1440",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Smartphone Empire by Jurkon Studio"
+      "label": "Smartphone Empire by DME Studio"
     },
     {
       "src": "assets/img/cover-narrow-1440x2560.png",
       "sizes": "1440x2560",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Smartphone Empire by Jurkon Studio"
+      "label": "Smartphone Empire by DME Studio"
     }
   ]
 }

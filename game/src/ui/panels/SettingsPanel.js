@@ -4,7 +4,7 @@ import { escapeHtml } from '../../utils/html.js';
 //            sosial media + SoundCloud & Tumblr (Discord pindah ke Hubungi langsung), teks legal baru,
 //            catatan "Top up ditutup sementara", dan teks akun belum-masuk yang sama.
 // v2027.46 — bagian bawah tab Umum (Tentang) diganti Panel Studio bergaya landing page:
-//            kartu Jurkon Studio, akun cloud (Masuk / Kelola akun), Top up Silicon, Download APK,
+//            kartu DME Studio, akun cloud (Masuk / Kelola akun), Top up Silicon, Download APK,
 //            sosial media, kontak, dan info legal. Gaya disuntik sendiri (tanpa ubah style.css).
 // v2027.45 — profil dipisah dari pengaturan: kartu profil (hero) jadi blok sendiri, lalu judul "Pengaturan" + tab.
 //            Baris "Profil Pemain" (duplikat hero) dan "ID Pemain" dipindah ke Profil > tab Pemain.
@@ -743,7 +743,7 @@ function _studioPanel(s) {
         '<div class="se-st-hero">' +
             '<div class="se-st-id">' +
                 '<img class="se-st-logo" src="./assets/icon/icon-192.png" alt="" width="46" height="46">' +
-                '<div><div class="se-st-name">Jurkon Studio</div>' +
+                '<div><div class="se-st-name"><b style="color:#E4501A;font-weight:inherit">DME</b> Studio</div>' +
                 '<div class="se-st-ver">Smartphone Empire · v' + escapeHtml(version) + '</div></div>' +
             '</div>' +
             '<div class="se-st-tag">' + escapeHtml(_pick(
@@ -774,7 +774,7 @@ function _studioPanel(s) {
         '<div class="se-st-legal">' + escapeHtml(_pick(
             'Smartphone Empire adalah fan project, bukan produk komersial, dan tidak berafiliasi dengan Nokia, Apple, Samsung, atau perusahaan lain. Nama dan merek dipakai untuk tujuan edukasi dan hiburan; hak ciptanya milik masing-masing pemilik. Data historis disederhanakan untuk kebutuhan gameplay.',
             'Smartphone Empire is a fan project, not a commercial product, and is not affiliated with Nokia, Apple, Samsung, or any other company. Names and brands are used for educational and entertainment purposes; rights belong to their respective owners. Historical data is simplified for gameplay.')) +
-            '<br>&copy; 2026 Jurkon Studio. All rights reserved.</div>' +
+            '<br>&copy; 2026 DME Studio. All rights reserved.</div>' +
     '</div>';
 }
 

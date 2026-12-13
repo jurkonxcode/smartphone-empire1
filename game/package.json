@@ -3,7 +3,7 @@
   "version": "0.2.14",
   "private": true,
   "type": "module",
-  "description": "Smartphone Empire (Jurkon Studio). Dev tooling only; the game itself runs without a build step.",
+  "description": "Smartphone Empire (DME Studio). Dev tooling only; the game itself runs without a build step.",
   "engines": {
     "node": ">=20"
   },
