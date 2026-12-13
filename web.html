@@ -945,7 +945,7 @@ section.hub,#panduan{scroll-margin-top:70px}
 /* =====================================================================
    Smartphone Empire — landing page (ID/EN, tema terang/gelap)
    Login dan top up memakai backend Supabase yang sama dengan game
-   (konfigurasi diambil dari ./src/services/cloud/supabase.config.js),
+   (konfigurasi diambil dari /game/src/services/cloud/supabase.config.js),
    dan kunci sesi yang sama, jadi login di sini = login di game.
    ===================================================================== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1241,7 +1241,7 @@ function bindAuthSync(c) {
 async function loadCloud() {
   if (client || cloudErr) return client;
   try {
-    cfg = await import('./src/services/cloud/supabase.config.js');
+    cfg = await import('/game/src/services/cloud/supabase.config.js');
     if (!cfg.isCloudConfigured()) throw new Error('not_configured');
     let createClient = null;
     for (const u of cfg.SUPABASE_LIB_URLS) {
@@ -1257,7 +1257,7 @@ async function loadCloud() {
 }
 async function syncPackages() {
   try {
-    const m = await import('./src/data/silicon.data.js');
+    const m = await import('/game/src/data/silicon.data.js');
     if (Array.isArray(m.SILICON_PACKAGES) && m.SILICON_PACKAGES.length) {
       PACKAGES = m.SILICON_PACKAGES.map(p => ({ id: p.id, sil: p.sil, bonus: p.bonus || 0, priceIdr: p.priceIdr, tag: p.tag || null }));
       if (!PACKAGES.some(p => p.id === selPkg)) selPkg = PACKAGES[0].id;
