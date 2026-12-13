@@ -11,6 +11,7 @@ import { CloudSync } from './CloudSync.js';
 import { SaveService } from '../../core/SaveService.js';
 import { APP_CONFIG } from '../../config/app.config.js';
 import { isCloudConfigured, CLOUD } from './supabase.config.js';
+import { oauthButtonsHtml, oauthText } from '../../ui/components/OAuthButtons.js';
 
 var KNOWN_ERRORS = ['invalid_credentials', 'email_exists', 'email_not_confirmed', 'weak_password', 'rate_limit',
     'network', 'lib', 'not_configured', 'too_large', 'no_save', 'not_signed_in', 'db_setup', 'permission',
@@ -95,6 +96,8 @@ function openAuth(mode, prefillEmail) {
             '<button type="button" class="' + (isReg ? 'btn-secondary' : 'btn-primary') + '" data-ca-tab="login" style="flex:1;">' + esc(t('cloud.auth.tab_login')) + '</button>' +
             '<button type="button" class="' + (isReg ? 'btn-primary' : 'btn-secondary') + '" data-ca-tab="register" style="flex:1;">' + esc(t('cloud.auth.tab_register')) + '</button>' +
         '</div>' +
+        oauthButtonsHtml('data-ca-oauth') +
+        '<div class="onb-or" aria-hidden="true"><span>' + esc(oauthText('onb.auth.or', 'or')) + '</span></div>' +
         '<label class="field-label">' + esc(t('cloud.auth.email')) + '</label>' +
         '<input class="field-input" type="email" data-ca-email autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="' + esc(prefillEmail || '') + '" />' +
         '<label class="field-label" style="margin-top:10px;">' + esc(t('cloud.auth.password')) + '</label>' +
@@ -150,6 +153,26 @@ function openAuth(mode, prefillEmail) {
         var tab = e.target.closest('[data-ca-tab]');
         if (tab) { openAuth(tab.dataset.caTab, emailEl.value.trim()); return; }
         if (e.target.closest('[data-ca-submit]')) { submit(); return; }
+        var oa = e.target.closest('[data-ca-oauth]');
+        if (oa) {
+            if (busy || oa.disabled) return;
+            var prov = oa.getAttribute('data-ca-oauth');
+            var pname = prov.charAt(0).toUpperCase() + prov.slice(1);
+            var obtns = root.querySelectorAll('[data-ca-oauth]');
+            var olbl = oa.querySelector('span'), olbl0 = olbl ? olbl.textContent : '';
+            obtns.forEach(function (b) { b.disabled = true; });
+            if (olbl) olbl.textContent = oauthText('onb.auth.redirecting', 'Redirecting to ' + pname + '…', { provider: pname });
+            var orr = await CloudService.signInWithProvider(prov);
+            if (orr && orr.ok) {
+                // Halaman dialihkan ke provider. Bila pemain menekan Back, aktifkan tombol lagi.
+                setTimeout(function () { obtns.forEach(function (b) { if (b.isConnected) b.disabled = false; }); if (olbl && oa.isConnected) olbl.textContent = olbl0; }, 10000);
+                return;
+            }
+            obtns.forEach(function (b) { if (b.isConnected) b.disabled = false; });
+            if (olbl && oa.isConnected) olbl.textContent = olbl0;
+            showMsg(oauthText('onb.auth.oauth_fail', pname + ' sign-in is not available right now. Try again or use email.', { provider: pname }), 'err');
+            return;
+        }
         if (e.target.closest('[data-ca-forgot]')) {
             var email = emailEl.value.trim();
             if (!validEmail(email)) { showMsg(t('cloud.auth.need_email_reset'), 'err'); emailEl.focus(); return; }

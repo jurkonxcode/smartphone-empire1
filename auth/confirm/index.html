@@ -39,15 +39,15 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const SUPABASE_URL = 'https://tpgxwybhhdnclsnkmjpx.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_yHY9Z4Et88Q1WGbajwzgqA_btum4hGt';
+  const SUPABASE_URL = 'https://heewdzpvcrpbcczgzyhu.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_Kly8uLm5Gb_Vtvu4AkZLUw_--RuQAsk';
   const GAME_URL = '/game';
 
   // WAJIB sama dengan CLOUD.authStorageKey di game (supabase.config.js),
   // supaya sesi hasil konfirmasi terbaca oleh game.
-  const AUTH_STORAGE_KEY = 'smartphone-empire:supabase-auth:tpgxwybhhdnclsnkmjpx';
+  const AUTH_STORAGE_KEY = 'smartphone-empire:supabase-auth:heewdzpvcrpbcczgzyhu';
 
-  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { db: { schema: 'se' },
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { db: { schema: 'public' },
     auth: {
       persistSession: true,
       autoRefreshToken: true,

@@ -106,7 +106,7 @@ async function getClient() {
         try {
             var createClient = _injected || await loadLib();
             _dropLegacySession();
-            _client = createClient(SUPABASE_URL, SUPABASE_KEY, { db: { schema: 'se' },
+            _client = createClient(SUPABASE_URL, SUPABASE_KEY, { db: { schema: 'public' },
                 auth: {
                     persistSession: true,
                     autoRefreshToken: true,
@@ -299,7 +299,7 @@ export const SupabaseAdapter = {
     subscribeSaves: async function (userId, cb) {
         var c = await getClient();
         var ch = c.channel('heads:' + userId).on('postgres_changes',
-            { event: '*', schema: 'se', table: CLOUD.tables.heads, filter: 'user_id=eq.' + userId },
+            { event: '*', schema: 'public', table: CLOUD.tables.heads, filter: 'user_id=eq.' + userId },
             function (p) { if (p && p.new && p.new.slot != null) cb(p.new); }
         ).subscribe();
         return function () { try { c.removeChannel(ch); } catch (e) {} };
@@ -370,7 +370,7 @@ export const SupabaseAdapter = {
     subscribeInbox: async function (userId, cb) {
         var c = await getClient();
         var ch = c.channel('inbox:' + userId).on('postgres_changes',
-            { event: 'INSERT', schema: 'se', table: 'inbox_messages', filter: 'user_id=eq.' + userId },
+            { event: 'INSERT', schema: 'public', table: 'inbox_messages', filter: 'user_id=eq.' + userId },
             function (p) { if (p && p.new) cb(p.new); }
         ).subscribe();
         return function () { try { c.removeChannel(ch); } catch (e) {} };
@@ -379,7 +379,7 @@ export const SupabaseAdapter = {
     subscribeWallet: async function (userId, cb) {
         var c = await getClient();
         var ch = c.channel('wallet:' + userId).on('postgres_changes',
-            { event: '*', schema: 'se', table: 'silicon_wallets', filter: 'user_id=eq.' + userId },
+            { event: '*', schema: 'public', table: 'silicon_wallets', filter: 'user_id=eq.' + userId },
             function () { cb(); }
         ).subscribe();
         return function () { try { c.removeChannel(ch); } catch (e) {} };
