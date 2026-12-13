@@ -43,7 +43,7 @@ function applyLang(initial) {
   if (!initial) renderAll(true);
 }
 
-const sb = createClient(SUPABASE_URL, SUPABASE_KEY, {
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { db: { schema: 'se' },
   auth: { storageKey: AUTH_KEY, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
 });
 

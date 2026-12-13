@@ -1,8 +1,8 @@
 // FILE: src/services/cloud/supabase.config.js
 // v2027.39a — Konfigurasi Supabase (project baru). Sesi auth dipisah per project.
-export const SUPABASE_URL = 'https://iyuleatpewampdjeuzrb.supabase.co';
+export const SUPABASE_URL = 'https://tpgxwybhhdnclsnkmjpx.supabase.co';
 
-const RAW_KEY = 'sb_publishable_HZUb3YP1Ztz57cV6EGHBPQ_obiCJ3L7';
+const RAW_KEY = 'sb_publishable_yHY9Z4Et88Q1WGbajwzgqA_btum4hGt';
 export const SUPABASE_KEY = RAW_KEY.replace(/\s+/g, '');
 
 export const SUPABASE_LIB_URLS = [
@@ -10,7 +10,7 @@ export const SUPABASE_LIB_URLS = [
     'https://esm.sh/@supabase/supabase-js@2.49.4'
 ];
 
-// Ref project dari URL (mis. iyuleatpewampdjeuzrb). Dipakai untuk memisahkan sesi per project.
+// Ref project dari URL (mis. tpgxwybhhdnclsnkmjpx). Dipakai untuk memisahkan sesi per project.
 function _projectRef() {
     var m = /^https:\/\/([a-z0-9-]+)\.supabase\.co/i.exec(SUPABASE_URL);
     return m ? m[1] : 'default';

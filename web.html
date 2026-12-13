@@ -1248,7 +1248,7 @@ async function loadCloud() {
       try { const m = await import(u); if (m && typeof m.createClient === 'function') { createClient = m.createClient; break; } } catch (e) {}
     }
     if (!createClient) throw new Error('lib');
-    client = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY, {
+    client = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY, { db: { schema: 'se' },
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: cfg.CLOUD.authStorageKey }
     });
     bindAuthSync(client);
