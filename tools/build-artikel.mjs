@@ -29,7 +29,7 @@ async function loadPosts() {
   const i = process.argv.indexOf('--dari-file');
   if (i > 0) return JSON.parse(await readFile(process.argv[i + 1], 'utf8'));
   const url = `${SUPABASE_URL}/rest/v1/blog_posts?select=slug,title,category,excerpt,body,cover_url,source_url,author,published_at,created_at,updated_at&status=eq.published&order=published_at.desc&limit=1000`;
-  const r = await fetch(url, { headers: { apikey: SUPABASE_KEY, 'Accept-Profile': 'se', Authorization: `Bearer ${SUPABASE_KEY}` } });
+  const r = await fetch(url, { headers: { apikey: SUPABASE_KEY, 'Accept-Profile': 'public', Authorization: `Bearer ${SUPABASE_KEY}` } });
   if (!r.ok) throw new Error(`Supabase ${r.status}: ${await r.text()}`);
   return r.json();
 }

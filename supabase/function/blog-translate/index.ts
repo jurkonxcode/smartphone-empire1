@@ -39,7 +39,7 @@ Deno.serve(async (req: Request) => {
     if (!auth.startsWith('Bearer ') || !url || !anon) return json({ error: 'unauthorized' }, 401);
     try {
         const a = await fetch(`${url}/rest/v1/rpc/is_admin`, {
-            method: 'POST', headers: { apikey: anon, authorization: auth, 'content-profile': 'se', 'content-type': 'application/json' }, body: '{}'
+            method: 'POST', headers: { apikey: anon, authorization: auth, 'content-profile': 'public', 'content-type': 'application/json' }, body: '{}'
         });
         if (!a.ok || (await a.json()) !== true) return json({ error: 'forbidden' }, 403);
     } catch { return json({ error: 'auth_check_failed' }, 502); }

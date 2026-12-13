@@ -1174,7 +1174,7 @@ async function loadCloud() {
       try { const m = await import(u); if (m && typeof m.createClient === 'function') { createClient = m.createClient; break; } } catch (e) {}
     }
     if (!createClient) throw new Error('lib');
-    client = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY, { db: { schema: 'se' },
+    client = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY, { db: { schema: 'public' },
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: cfg.CLOUD.authStorageKey }
     });
     bindAuthSync(client);
@@ -1202,7 +1202,7 @@ function errText(e) {
   if (/too_many_pending/.test(m)) return t('e_pend');
   if (/invalid_package/.test(m)) return t('e_pkg');
   if (/not_authenticated|jwt|not_signed_in/.test(m)) return t('e_auth');
-  if (/failed to fetch|network|load failed|lib/.test(m)) return t('e_net');
+  if (/failed to fetch|network|load failed|^lib$/.test(m)) return t('e_net');
   if (/not_configured/.test(m)) return t('e_cfg');
   return t('e_gen', m.slice(0, 80));
 }
